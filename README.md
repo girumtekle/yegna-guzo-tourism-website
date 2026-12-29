@@ -26,10 +26,6 @@ Yegna Guzo is a web-based tourism and tour booking platform developed to promote
 - XAMPP
 - Git & GitHub
 
-## 📸 Screenshots
-
-Screenshots of the homepage, tours, destinations, user profile, booking pages, and admin dashboard.
-
 ## 👨‍💻 Developed By
 
 | No. | Developer | Student ID |
