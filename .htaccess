@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "\.(sql|md|txt)$">
+  Require all denied
+</FilesMatch>
+
+# Keep the Git folder private
+RedirectMatch 404 /\.git

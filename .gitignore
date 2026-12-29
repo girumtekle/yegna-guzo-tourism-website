@@ -1,0 +1,18 @@
+# Customer payment screenshots: never commit
+uploads/receipts/*
+!uploads/receipts/.htaccess
+
+# Old duplicate copy of the admin panel (the real one is /admin)
+uploads/admin/
+
+# Images added through the admin panel (name ends with -timestamp)
+assets/images/*-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].*
+
+# Local files
+*.log
+*.zip
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
