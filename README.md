@@ -1,48 +1,60 @@
-# Yegna Guzo
+# 🇪🇹 YEGNA GUZO | Ethiopian Tour & Travel Website
 
-A tour and travel booking website for Ethiopia, built with PHP and MySQL.
+**Discover Ethiopia. Explore Its Beauty. Experience Its Culture.**
 
-## Features
+Yegna Guzo is a web-based tourism and tour booking platform developed to promote Ethiopian tourism. It allows visitors to explore destinations, browse tour packages and hotels, manage user accounts, and submit tour bookings.
 
-- Browse, search and favorite tours, destinations and hotels
-- Register, log in and manage your profile
-- Book a tour, pay by Telebirr or Mastercard and upload a payment screenshot
-- Cancellations with refund percentages, ratings and reviews
-- Admin panel for tours, hotels, bookings, users, reviews and site content
+## ✨ Features
 
-## Requirements
+- Explore Ethiopian tourism destinations.
+- Browse and search tours and hotels.
+- User registration, login, and profile management.
+- Save favorite tours and submit reviews.
+- Tour booking and booking history.
+- Payment receipt submission and review.
+- Admin dashboard for managing tours, hotels, users, bookings, and website content.
+- Responsive and user-friendly interface.
 
-XAMPP (Apache, PHP 8 and MariaDB). The SQL file uses MariaDB syntax
-(`ADD COLUMN IF NOT EXISTS`), so plain MySQL will not import it.
+## 🛠️ Technologies Used
 
-## Setup
+- HTML5
+- CSS3
+- JavaScript
+- PHP 8+
+- MySQL
+- PDO
+- XAMPP
+- Git & GitHub
 
-1. Clone into the XAMPP web folder. Keep the folder name `Yega-Guzo`:
+## 📸 Screenshots
 
-   ```bash
-   cd C:\xampp\htdocs
-   git clone https://github.com/girumtekle/yegna-guzo-tourism-website.git Yega-Guzo
-   ```
+Screenshots of the homepage, tours, destinations, user profile, booking pages, and admin dashboard.
 
-2. Start Apache and MySQL in XAMPP.
-3. In phpMyAdmin, import `database/yegna_guzo.sql`.
-4. Open the website: http://localhost/Yega-Guzo/
-5. Admin panel: http://localhost/Yega-Guzo/admin/login.php
+## 👨‍💻 Developed By
 
-## Before going online
+| No. | Developer | Student ID |
+|---|---|---|
+| 1 | Tedla Getachew | WCU171313 |
+| 2 | Girum Tekle | WCU179074 |
+| 3 | Befekadu Yacob | WCU176654 |
+| 4 | Selam Amare | WCU17d8797 |
+| 5 | Tsion Aklilu | WCU175475 |
 
-- Change the admin password.
-- Use a database user with a strong password in `config/config.php`, and do not commit it.
-- Use HTTPS.
-- Replace the sample tours, hotels, phone and payment numbers.
+**University:** Wachemo University  
+**College:** College of Engineering and Technology  
+**Department:** Software Engineering
 
-## Project structure
+## 🔗 Project Links
 
-| Folder | Contents |
-|---|---|
-| `admin/` | Admin panel |
-| `assets/` | CSS, JavaScript and images |
-| `config/` | Database settings |
-| `database/` | Schema and sample data |
-| `includes/` | Shared PHP code |
-| `uploads/receipts/` | Payment screenshots (not tracked by Git) |
+- **Live Website:** https://yegan-guzo.xo.je
+- **GitHub Repository:** https://github.com/girumtekle/yegna-guzo-tourism-website
+
+---
+
+<p align="center">
+
+**🇪🇹 YEGNA GUZO**
+
+*Your Journey, Our Destination.*
+
+</p>
