@@ -1,34 +1,45 @@
-<?php require_once __DIR__ . "/includes/functions.php";
-$pageTitle = "Login";
-$error = "";
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    verify_csrf();
-    $email = strtolower(trim($_POST["email"] ?? ""));
-    $s = db()->prepare("SELECT * FROM users WHERE email=? AND role='user'");
-    $s->execute([$email]);
-    $u = $s->fetch();
-    if ($u && password_verify($_POST["password"] ?? "", $u["password_hash"])) {
-        session_regenerate_id(true);
-        $_SESSION["user"] = [
-            "id" => (int) $u["id"],
-            "name" => $u["name"],
-            "email" => $u["email"],
-            "role" => $u["role"],
-        ];
-        redirect_after_auth();
-    }
-    $error = "Email or password is incorrect.";
+<?php require_once __DIR__ . '/../includes/functions.php';
+$error = '';
+if (!empty($_SESSION['admin_id'])) {
+  header('Location: dashboard.php');
+  exit;
 }
-include __DIR__ . "/includes/header.php";
-?>
-<section class="page-hero wrap"><h1>Welcome back</h1><p>Log in to manage your trips and traveler profile.</p></section><section class="section wrap"><form method="post" class="form-card narrow"><input type="hidden" name="csrf" value="<?= e(
-    csrf_token()
-) ?>"><input type="hidden" name="next" value="<?= e(
-    $_GET["next"] ?? "profile.php"
-) ?>"><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><?php if (
-    $error
-): ?><p class="error"><?= e(
-    $error
-) ?></p><?php endif; ?><button class="btn">Log in</button><p>New to Yegna Guzo? <a href="register.php?next=<?= urlencode(
-    $_GET["next"] ?? "profile.php"
-) ?>">Create an account</a></p></form></section><?php include __DIR__ . "/includes/footer.php"; ?>
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  verify_csrf();
+  $s = db()->prepare('SELECT * FROM admins WHERE email=?');
+  $s->execute([strtolower(trim($_POST['email'] ?? ''))]);
+  $a = $s->fetch();
+  if ($a && password_verify($_POST['password'] ?? '', $a['password_hash'])) {
+    session_regenerate_id(true);
+    $_SESSION['admin_id'] = (int) $a['id'];
+    $_SESSION['admin_name'] = $a['name'];
+    $_SESSION['admin_email'] = $a['email'];
+    header('Location: dashboard.php');
+    exit;
+  }
+  $error = 'Incorrect admin email or password.';
+} ?><!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin login | Yegna Guzo</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+
+<body class="login-page">
+  <main class="login-card"><a class="brand" href="../index.php">YG <span>Yegna Guzo</span></a>
+    <p class="eyebrow">PRIVATE ADMIN PORTAL</p>
+    <h1>Administrator login</h1>
+    <p>Manage tours, bookings, customer messages and reviews.</p><?php if ($error): ?>
+      <p class="error"><?= e($error) ?></p><?php endif; ?>
+    <form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><label>Email<input type="email"
+          name="email" required></label><label>Password<input type="password" name="password" required></label><button
+        class="button">Sign in</button></form><a href="../index.php">← Back to public website</a>
+    <p class="muted">Initial login: admin@yegnaguzo.com / ChangeMe@2026. Change this password after first login.</p>
+  </main>
+</body>
+
+</html>
