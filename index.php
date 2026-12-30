@@ -51,7 +51,7 @@ foreach ([1, 2, 3, 4] as $slot) {
 </section>
 <section class="section wrap">
   <div class="section-head">
-    <div><span class="eyebrow">HANDPICKED FOR YOU</span>
+    <div><span class="eyebrow">HANDPICKED FOr YOU</span>
       <h2>Featured journeys</h2>
       <p>Start with a few memorable ways to experience Ethiopia.</p>
     </div><a class="text-link" href="packages.php">View all tours →</a>
