@@ -26,6 +26,7 @@
     <div>
       <h4>Company</h4><?php
       navlink("about.php", "›", "About us", $cur);
+      navlink("team.php", "›", "Our team", $cur);
       navlink("privacy.php", "›", "Privacy policy", $cur);
       ?>
     </div>
