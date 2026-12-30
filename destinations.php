@@ -18,7 +18,7 @@ include __DIR__ . "/includes/header.php";
           href="packages.php?destination=<?= urlencode($d["destination"]) ?>"><img src="<?= e(tour_image($d["image"])) ?>"
             alt="<?= e($d["destination"]) ?>"></a>
         <div class="card-body">
-          <h3><?= e($d["destination"]) ?></h3> //haffdf
+          <h3><?= e($d["destination"]) ?></h3>
           <p><?= $d["tours"] ?> available tour(s)</p>
           <div class="card-foot"><b>From <?= money($d["price"] * (1 - national_discount() / 100)) ?></b><a
               class="text-link" href="packages.php?destination=<?= urlencode($d["destination"]) ?>">Explore →</a>
